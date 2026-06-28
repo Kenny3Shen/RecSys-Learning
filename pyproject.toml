@@ -1,0 +1,54 @@
+[project]
+name = "recsys"
+version = "0.1.0"
+description = "MovieLens 1M deep learning recommendation with PyTorch"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "polars>=1.42.0",
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu118"
+
+[tool.ruff]
+target-version = "py312"
+force-exclude = true
+extend-exclude = [
+    "**/*.ipynb",
+    "**/__pycache__",
+    ".ruff_cache",
+    ".venv",
+    "checkpoints",
+    "ml-1m",
+]
+
+[tool.ty.src]
+exclude = [
+    "**/*.ipynb",
+    "**/__pycache__",
+    ".ruff_cache",
+    ".venv",
+    "checkpoints",
+    "ml-1m",
+]
+
+[tool.ty.rules]
+call-non-callable = "ignore"
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+invalid-return-type = "ignore"
+unresolved-attribute = "ignore"
+unresolved-import = "ignore"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.20",
+    "ty>=0.0.55",
+]
